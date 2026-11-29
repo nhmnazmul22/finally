@@ -143,7 +143,7 @@ LLM_MOCK=false
 
 - If `MASSIVE_API_KEY` is set and non-empty → backend uses Massive REST API for market data
 - If `MASSIVE_API_KEY` is absent or empty → backend uses the built-in market simulator
-- If `LLM_MOCK=true` → backend returns deterministic mock LLM responses (for E2E tests)
+- If `LLM_MOCK=true` or if `OPENROUTER_API_KEY` is empty/absent → backend returns deterministic mock LLM responses (enabling zero-config local development and fast E2E tests)
 - The backend reads `.env` from the project root (mounted into the container or read via docker `--env-file`)
 
 ---
@@ -253,6 +253,7 @@ All tables include a `user_id` column defaulting to `"default"`. This is hardcod
 - `side` TEXT (`"buy"` or `"sell"`)
 - `quantity` REAL (fractional shares supported)
 - `price` REAL
+- `realized_pnl` REAL (NULL for buy orders, realized profit/loss dollar amount for sell orders)
 - `executed_at` TEXT (ISO timestamp)
 
 **portfolio_snapshots** — Portfolio value over time (for P&L chart). Recorded every 30 seconds by a background task, and immediately after each trade execution.
@@ -322,11 +323,12 @@ All REST endpoints return a unified generic JSON envelope:
 
 ### Portfolio Endpoints
 
-| Method | Path                     | Description                                                  |
-| ------ | ------------------------ | ------------------------------------------------------------ |
-| GET    | `/api/portfolio`         | Current positions, cash balance, total value, unrealized P&L |
-| POST   | `/api/portfolio/trade`   | Execute a market order trade                                 |
-| GET    | `/api/portfolio/history` | Portfolio value snapshots over time (for P&L chart)          |
+| Method | Path                     | Description                                                                  |
+| ------ | ------------------------ | ---------------------------------------------------------------------------- |
+| GET    | `/api/portfolio`         | Current positions, cash balance, total value, unrealized P&L                 |
+| POST   | `/api/portfolio/trade`   | Execute a market order trade                                                 |
+| GET    | `/api/portfolio/history` | Portfolio value snapshots over time (for P&L chart)                          |
+| POST   | `/api/portfolio/reset`   | Reset portfolio to $10,000 cash, wipe test positions/trades, reset watchlist |
 
 **`GET /api/portfolio`** Response Data:
 ```json
@@ -389,6 +391,19 @@ All REST endpoints return a unified generic JSON envelope:
 }
 ```
 
+**`POST /api/portfolio/reset`** Response:
+```json
+{
+  "status": true,
+  "message": "Portfolio reset to default state ($10,000 cash, default 10-ticker watchlist)",
+  "data": {
+    "cash_balance": 10000.0,
+    "total_value": 10000.0,
+    "positions": []
+  }
+}
+```
+
 ### Watchlist Endpoints
 
 | Method | Path                      | Description                                                |
@@ -443,12 +458,42 @@ All REST endpoints return a unified generic JSON envelope:
 }
 ```
 
-### Chat Endpoint
+### Chat Endpoints
 
 | Method | Path        | Description                                                                     |
 | ------ | ----------- | ------------------------------------------------------------------------------- |
+| GET    | `/api/chat` | Retrieve recent conversation history (`?limit=50`) on initial page load         |
 | POST   | `/api/chat` | Send user message, returns assistant text and inline trade/watchlist executions |
 
+**`GET /api/chat?limit=50`** Response Data:
+```json
+{
+  "status": true,
+  "message": "Chat history retrieved",
+  "data": [
+    {
+      "id": "uuid",
+      "role": "user",
+      "content": "Buy 10 shares of AAPL",
+      "actions": null,
+      "created_at": "2026-11-29T10:00:00.000Z"
+    },
+    {
+      "id": "uuid",
+      "role": "assistant",
+      "content": "I have executed a market buy order for 10 shares of AAPL.",
+      "actions": {
+        "trades": [{ "ticker": "AAPL", "side": "buy", "quantity": 10 }],
+        "execution_results": [{ "ticker": "AAPL", "side": "buy", "quantity": 10, "status": "filled", "price": 190.20, "reason": null }],
+        "watchlist_changes": []
+      },
+      "created_at": "2026-11-29T10:00:01.000Z"
+    }
+  ]
+}
+```
+
+**`POST /api/chat`**:
 - Request Body: `{ "message": "Buy 10 shares of AAPL" }`
 - Response Data (HTTP 200):
   ```json
@@ -603,6 +648,7 @@ The frontend is a single-page application with a dense, terminal-inspired layout
     - `onerror`: updates connection dot to yellow/reconnecting.
 - **Price flash effect**: on receiving a new price tick, briefly apply a CSS class (`flash-green` or `flash-red`) with background color transition, fading out over ~500ms.
 - **All API calls go to the same origin (`/api/*`)** — no CORS configuration needed.
+- **Static Export Configuration**: In `next.config.js` (or `.ts`), set `output: 'export'` and `images: { unoptimized: true }` so the build exports cleanly to `out/` without server-side image dependencies.
 - **Tailwind CSS** for styling with a custom dark theme (`#0d1117`, `#1a1a2e`, `#209dd7`, `#ecad0a`, `#753991`).
 
 ---
