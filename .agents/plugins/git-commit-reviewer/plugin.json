@@ -1,0 +1,15 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "git-commit-reviewer",
+  "displayName": "Git Commit Reviewer",
+  "version": "1.0.0",
+  "description": "Review the latest Git commit for bugs, security issues, performance, and code quality.",
+  "suggestedPrompts": [
+    "Review my latest Git commit",
+    "Find potential bugs in my last commit",
+    "Perform a security and code quality review of my last commit"
+  ],
+  "author": "Nazmul Hasan Mamun",
+  "license": "MIT",
+  "keywords": ["git", "code-review", "commit", "quality", "security"]
+}
