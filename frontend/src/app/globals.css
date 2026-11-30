@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terminal-bg: #0d1117;
+  --color-terminal-surface: #131822;
+  --color-terminal-panel: #1a1a2e;
+  --color-terminal-elevated: #1a1a2e;
+  --color-terminal-border: #262c3a;
+  --color-terminal-text: #e6edf3;
+  --color-terminal-muted: #8b949e;
+
+  --color-accent-yellow: #ecad0a;
+  --color-brand-blue: #209dd7;
+  --color-brand-purple: #753991;
+
+  --color-gain: #22c55e;
+  --color-loss: #ef4444;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-terminal-bg);
+    color: var(--color-terminal-text);
+  }
+}
+
+@keyframes flash-green-fade {
+  0% {
+    background-color: rgba(34, 197, 94, 0.35);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes flash-red-fade {
+  0% {
+    background-color: rgba(239, 68, 68, 0.35);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.flash-green {
+  animation: flash-green-fade 500ms ease-out forwards;
+}
+
+.flash-red {
+  animation: flash-red-fade 500ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash-green,
+  .flash-red {
+    animation-duration: 1ms;
+  }
+}
+
+.terminal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #262c3a transparent;
+}

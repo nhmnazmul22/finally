@@ -1,0 +1,41 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      PORT: "8000"
+      LLM_MOCK: "true"
+      MASSIVE_API_KEY: ""
+      OPENROUTER_API_KEY: ""
+      DB_PATH: "/app/db/finally.db"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8000/api/health').then(r => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1))"
+        ]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  playwright:
+    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    working_dir: /tests
+    ipc: host
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      BASE_URL: "http://app:8000"
+      CI: "true"
+    volumes:
+      - .:/tests
+      - playwright_node_modules:/tests/node_modules
+    command: ["sh", "-c", "([ -f package-lock.json ] && npm ci || npm install --no-audit --no-fund) && npx playwright test"]
+
+volumes:
+  playwright_node_modules:
