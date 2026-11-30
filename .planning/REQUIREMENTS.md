@@ -119,23 +119,68 @@ Deferred — not in current roadmap.
 
 ## Traceability
 
-Updated during roadmap creation.
+Updated after roadmap creation (2026-11-30).
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| MKTD-01 through MKTD-07 | Phase TBD | Pending |
-| PORT-01 through PORT-10 | Phase TBD | Pending |
-| WTCH-01 through WTCH-05 | Phase TBD | Pending |
-| VIZ-01 through VIZ-06 | Phase TBD | Pending |
-| POS-01 through POS-03 | Phase TBD | Pending |
-| TBAR-01 through TBAR-02 | Phase TBD | Pending |
-| CHAT-01 through CHAT-10 | Phase TBD | Pending |
-| INFRA-01 through INFRA-10 | Phase TBD | Pending |
+| INFRA-01 | Phase 1: Foundation | Pending |
+| INFRA-02 | Phase 1: Foundation | Pending |
+| INFRA-03 | Phase 1: Foundation | Pending |
+| INFRA-04 | Phase 1: Foundation | Pending |
+| INFRA-05 | Phase 1: Foundation | Pending |
+| INFRA-06 | Phase 1: Foundation | Pending |
+| INFRA-10 | Phase 1: Foundation | Pending |
+| MKTD-01 | Phase 2: Live Market Data & Watchlist | Pending |
+| MKTD-02 | Phase 2: Live Market Data & Watchlist | Pending |
+| MKTD-04 | Phase 2: Live Market Data & Watchlist | Pending |
+| MKTD-05 | Phase 2: Live Market Data & Watchlist | Pending |
+| MKTD-06 | Phase 2: Live Market Data & Watchlist | Pending |
+| WTCH-01 | Phase 2: Live Market Data & Watchlist | Pending |
+| WTCH-02 | Phase 2: Live Market Data & Watchlist | Pending |
+| WTCH-03 | Phase 2: Live Market Data & Watchlist | Pending |
+| WTCH-04 | Phase 2: Live Market Data & Watchlist | Pending |
+| VIZ-01 | Phase 2: Live Market Data & Watchlist | Pending |
+| VIZ-06 | Phase 2: Live Market Data & Watchlist | Pending |
+| PORT-01 | Phase 3: Portfolio Trading | Pending |
+| PORT-02 | Phase 3: Portfolio Trading | Pending |
+| PORT-03 | Phase 3: Portfolio Trading | Pending |
+| PORT-04 | Phase 3: Portfolio Trading | Pending |
+| PORT-05 | Phase 3: Portfolio Trading | Pending |
+| PORT-06 | Phase 3: Portfolio Trading | Pending |
+| PORT-07 | Phase 3: Portfolio Trading | Pending |
+| PORT-08 | Phase 3: Portfolio Trading | Pending |
+| PORT-09 | Phase 3: Portfolio Trading | Pending |
+| PORT-10 | Phase 3: Portfolio Trading | Pending |
+| POS-01 | Phase 3: Portfolio Trading | Pending |
+| POS-02 | Phase 3: Portfolio Trading | Pending |
+| POS-03 | Phase 3: Portfolio Trading | Pending |
+| TBAR-01 | Phase 3: Portfolio Trading | Pending |
+| TBAR-02 | Phase 3: Portfolio Trading | Pending |
+| VIZ-04 | Phase 3: Portfolio Trading | Pending |
+| VIZ-05 | Phase 3: Portfolio Trading | Pending |
+| CHAT-01 | Phase 4: AI Chat | Pending |
+| CHAT-02 | Phase 4: AI Chat | Pending |
+| CHAT-03 | Phase 4: AI Chat | Pending |
+| CHAT-04 | Phase 4: AI Chat | Pending |
+| CHAT-05 | Phase 4: AI Chat | Pending |
+| CHAT-06 | Phase 4: AI Chat | Pending |
+| CHAT-07 | Phase 4: AI Chat | Pending |
+| CHAT-08 | Phase 4: AI Chat | Pending |
+| CHAT-09 | Phase 4: AI Chat | Pending |
+| CHAT-10 | Phase 4: AI Chat | Pending |
+| WTCH-05 | Phase 4: AI Chat | Pending |
+| MKTD-03 | Phase 5: Main Chart, Massive API & Testing | Pending |
+| MKTD-07 | Phase 5: Main Chart, Massive API & Testing | Pending |
+| VIZ-02 | Phase 5: Main Chart, Massive API & Testing | Pending |
+| VIZ-03 | Phase 5: Main Chart, Massive API & Testing | Pending |
+| INFRA-07 | Phase 5: Main Chart, Massive API & Testing | Pending |
+| INFRA-08 | Phase 5: Main Chart, Massive API & Testing | Pending |
+| INFRA-09 | Phase 5: Main Chart, Massive API & Testing | Pending |
 
 **Coverage:**
 - v1 requirements: 50 total
-- Mapped to phases: 0 (roadmap pending)
-- Unmapped: 50 ⚠️
+- Mapped to phases: 50 ✓
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-11-30*
